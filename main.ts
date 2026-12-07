@@ -66,20 +66,39 @@ function newWord() {
     basic.showIcon(IconNames.SmallHeart, 2000);
 }
 let cursorPos = 0
-let allLetters: string[] = []
+const allLetters: string[] =  [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "o",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "u",
+    "v",
+    "w",
+    "x",
+    "y",
+    "z"
+]
 let currentLetter = ""
 let letters: string[] = []
 let currentStap = 0
 let currentGuess = ""
-let stappen: Image[] = []
-let woorden = [
-    "appel",
-    "vogel",
-    "banaan",
-    "huisje",
-    "wereld"
-]
-stappen = [
+const stappen: Image[] = [
     images.createImage(`
     . . . . .
     . . . . .
@@ -123,33 +142,12 @@ stappen = [
     # # # # #
     `)
 ]
-let woord = woorden.get(randint(0, woorden.length));
-allLetters = [
-    "a",
-    "b",
-    "c",
-    "d",
-    "e",
-    "f",
-    "g",
-    "h",
-    "i",
-    "j",
-    "k",
-    "l",
-    "m",
-    "n",
-    "o",
-    "p",
-    "q",
-    "r",
-    "s",
-    "t",
-    "u",
-    "v",
-    "w",
-    "x",
-    "y",
-    "z"
+const woorden = [
+    "appel",
+    "vogel",
+    "banaan",
+    "huisje",
+    "wereld"
 ]
+let woord = woorden.get(randint(0, woorden.length));
 input.onGesture(Gesture.Shake, newWord);
