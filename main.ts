@@ -34,7 +34,6 @@ input.onLogoEvent(TouchButtonEvent.Pressed, function () {
     currentLetter = letters[cursorPos]
     for (let q = 0; q <= woord.length - 1; q++) {
         if (woord.charAt(q) == currentLetter) {
-            console.log("correct letter " + woord.charAt(q) + " at " + q)
             correctPositions.push(q)
         }
     }
