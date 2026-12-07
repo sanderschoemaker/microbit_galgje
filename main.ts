@@ -9,7 +9,8 @@ input.onButtonPressed(Button.A, function () {
     }
     basic.showString("" + (letters[cursorPos]))
 })
-function replaceLetterAtGuess(letter: string, targetPos: number) {
+function replaceLetterAtGuess (letter: string, targetPos: number) {
+    let newGuess = "";
     for (let r = 0; r <= currentGuess.length - 1; r++) {
         if (r == targetPos) {
             newGuess = newGuess.concat(letter);
@@ -39,24 +40,24 @@ input.onLogoEvent(TouchButtonEvent.Pressed, function () {
     }
     if (correctPositions.length != 0) {
         basic.showIcon(IconNames.Yes, 1500);
-        correctPositions.forEach(targetPos => currentGuess = replaceLetterAtGuess(currentLetter, targetPos));
-        if (currentGuess == woord) {
+correctPositions.forEach(targetPos => currentGuess = replaceLetterAtGuess(currentLetter, targetPos));
+if (currentGuess == woord) {
             basic.showIcon(IconNames.Fabulous, 3000);
-            newWord()
+newWord()
         }
     } else {
         currentStap += 1
         stappen.get(currentStap).plotImage()
-        if (currentStap == stappen.length) {
+if (currentStap == stappen.length) {
             newWord()
         }
     }
     letters.removeElement(currentLetter);
 })
-function newWord() {
+function newWord () {
     currentStap = 0
     woord = woorden.get(randint(0, woorden.length));
-    currentGuess = ""
+currentGuess = ""
     letters = allLetters
     for (let index = 0; index < woord.length; index++) {
         currentGuess = currentGuess.concat("_");
@@ -65,91 +66,90 @@ function newWord() {
 }
 let cursorPos = 0
 let allLetters: string[] = []
-let stappen: Image[] = []
-let currentGuess = ""
-let currentStap = 0
-let letters: string[] = []
-let currentLetter = ""
 let correctPositions: number[] = []
-let newGuess = ""
+let currentLetter = ""
+let letters: string[] = []
+let currentStap = 0
+let currentGuess = ""
+let stappen: Image[] = []
 let woorden = [
-    "appel",
-    "vogel",
-    "banaan",
-    "huisje",
-    "wereld"
+"appel",
+"vogel",
+"banaan",
+"huisje",
+"wereld"
 ]
 stappen = [
-    images.createImage(`
+images.createImage(`
     . . . . .
     . . . . .
     . . # . .
     . . . . .
     . . . . .
     `),
-    images.createImage(`
+images.createImage(`
     . . . . .
     . . . . .
     . . . . .
     . . . . .
     # # # # #
     `),
-    images.createImage(`
+images.createImage(`
     # . . . .
     # . . . .
     # . . . .
     # . . . .
     # # # # #
     `),
-    images.createImage(`
+images.createImage(`
     # # # # #
     # . . . .
     # . . . .
     # . . . .
     # # # # #
     `),
-    images.createImage(`
+images.createImage(`
     # # # # #
     # . . # .
     # . . . .
     # . . . .
     # # # # #
     `),
-    images.createImage(`
+images.createImage(`
     # # # # #
     # . . # .
-    # . . # #
+    # . # # #
     # . . . .
     # # # # #
     `)
 ]
 let woord = woorden.get(randint(0, woorden.length));
 allLetters = [
-    "a",
-    "b",
-    "c",
-    "d",
-    "e",
-    "f",
-    "g",
-    "h",
-    "i",
-    "j",
-    "k",
-    "l",
-    "m",
-    "n",
-    "o",
-    "p",
-    "q",
-    "r",
-    "s",
-    "t",
-    "u",
-    "v",
-    "w",
-    "x",
-    "y",
-    "z"
+"a",
+"b",
+"c",
+"d",
+"e",
+"f",
+"g",
+"h",
+"i",
+"j",
+"k",
+"l",
+"m",
+"n",
+"o",
+"p",
+"q",
+"r",
+"s",
+"t",
+"u",
+"v",
+"w",
+"x",
+"y",
+"z"
 ]
 input.onGesture(Gesture.Shake, newWord);
