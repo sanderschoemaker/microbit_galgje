@@ -1,6 +1,6 @@
 input.onButtonPressed(Button.A, function () {
-    if (cursorPos == 0) {
-        cursorPos = letters.length
+    if (cursorPos === 0) {
+        cursorPos = letters.length-1
     } else {
         cursorPos += -1
     }
@@ -10,7 +10,8 @@ input.onLogoEvent(TouchButtonEvent.LongPressed, function () {
     basic.showString(currentGuess)
 })
 function replaceLetterAtGuess(letter: string, targetPos: number) {
-    for (let r = 0; r <= currentGuess.length - 1; r++) {
+    let newGuess = ""
+    for (let r = 0; r < currentGuess.length; r++) {
         if (r == targetPos) {
             newGuess = newGuess.concat(letter);
         } else {
@@ -23,7 +24,7 @@ input.onButtonPressed(Button.AB, function () {
     stappen.get(currentStap).plotImage()
 })
 input.onButtonPressed(Button.B, function () {
-    if (cursorPos == letters.length) {
+    if (cursorPos === letters.length-1) {
         cursorPos = 0
     } else {
         cursorPos += 1
@@ -32,29 +33,30 @@ input.onButtonPressed(Button.B, function () {
 })
 
 input.onLogoEvent(TouchButtonEvent.Pressed, function () {
-    currentLetter = letters[cursorPos]
-    for (let q = 0; q <= woord.length; q++) {
-        if (woord.charAt(q) == currentLetter) {
+    currentLetter = letters[cursorPos];
+    let correctPositions:number[] = [];
+    for (let q = 0; q < woord.length; q++) {
+        if (woord.charAt(q) === currentLetter) {
+            console.log("correct letter " + woord.charAt(q) + " at " + q)
             correctPositions.push(q)
         }
     }
     if (correctPositions.length != 0) {
         basic.showIcon(IconNames.Yes, 1500);
         correctPositions.forEach(targetPos => currentGuess = replaceLetterAtGuess(currentLetter, targetPos));
+        console.log(currentGuess);
         if (currentGuess === woord) {
             basic.showIcon(IconNames.Fabulous,3000);
-            music.play(music.builtInPlayableMelody(Melodies.BaDing), music.PlaybackMode.UntilDone)
             newWord();
         }
     } else {
         currentStap += 1
-        letters.removeElement(currentLetter);
         stappen.get(currentStap).plotImage()
         if (currentStap === stappen.length) {
-            music.play(music.builtInPlayableMelody(Melodies.Funeral), music.PlaybackMode.UntilDone)
             newWord();
         }
     }
+    letters.removeElement(currentLetter);
 })
 
 function newWord() {
@@ -65,6 +67,8 @@ function newWord() {
     for (let index = 0; index < woord.length; index++) {
         currentGuess = currentGuess.concat("_");
     }
+    console.log(woord);
+    console.log(currentGuess);
     basic.showIcon(IconNames.SmallHeart, 2000);
 }
 let currentLetter = ""
@@ -73,8 +77,6 @@ let allLetters: string[] = []
 let letters: string[] = []
 let currentStap = 0
 let currentGuess = ""
-let newGuess = ""
-let correctPositions: number[] = []
 let woorden = ["appel",
     "vogel",
     "banaan",
