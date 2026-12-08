@@ -1,3 +1,4 @@
+# Hangman (Galgje in Dutch)
 
 > Open this page at [https://sanderschoemaker.github.io/microbit_galgje/](https://sanderschoemaker.github.io/microbit_galgje/)
 
@@ -17,6 +18,22 @@ To edit this repository in MakeCode.
 * open [https://makecode.microbit.org/](https://makecode.microbit.org/)
 * click on **Import** then click on **Import URL**
 * paste **https://github.com/sanderschoemaker/microbit_galgje** and click import
+
+## Controls
+- Shake to create a word
+- Words are created based on a hardcoded list of words
+- Button A to select letter to the left
+- Button B to select letter to the right
+- Press logo to confirm
+- Hold logo to show current guess
+- Button AB to show current state of the hangman
+
+
+## License
+[GNU GPL](https://www.gnu.org/licenses/gpl-3.0.html)
+
+## Disclaimer
+No LLM was used to create this code.
 
 #### Metadata (used for search, rendering)
 
