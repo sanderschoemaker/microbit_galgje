@@ -1,5 +1,5 @@
 /*************************
-*           inputs             *
+*           inputs       *
 **************************/
 input.onGesture(Gesture.Shake, newWord);
 
@@ -15,7 +15,7 @@ input.onButtonPressed(Button.A, () => {
 });
 
 input.onButtonPressed(Button.AB, function () {
-    stappen.get(currentStap).plotImage();
+    steps.get(currentStep).plotImage();
 })
 
 input.onButtonPressed(Button.B, function () {
@@ -30,7 +30,7 @@ input.onButtonPressed(Button.B, function () {
 input.onLogoEvent(TouchButtonEvent.Pressed, processGuess)
 
 /*************************
-*           functions        *
+*           functions    *
 **************************/
 function showLetter() {
     basic.showString(letters[cursorPos]);
@@ -41,7 +41,7 @@ function showGuess() {
 }
 
 /*
-* Zet de letter op het geraden woord op de juiste positie
+* Put the selected letter on the correct position
 */
 function replaceLetterAtGuess(letter: string, targetPos: number) {
     let newGuess = "";
@@ -56,15 +56,15 @@ function replaceLetterAtGuess(letter: string, targetPos: number) {
 }
 
 /*
-* Zet een nieuw woord uit de woordenlijst
-* Leeg de stappen en het geraden woord.
+* Set a new word from the wordlist.
+* Reset the steps, letters and the current guess.
 */
 function newWord() {
-    currentStap = 0
-    woord = woorden.get(randint(0, woorden.length));
+    currentStep = 0
+    word = words.get(randint(0, words.length));
     currentGuess = ""
     letters = getAllLetters();
-    for (let index = 0; index < woord.length; index++) {
+    for (let index = 0; index < word.length; index++) {
         currentGuess = currentGuess.concat("_");
     }
     basic.showIcon(IconNames.SmallHeart, 2000);
@@ -74,8 +74,8 @@ function newWord() {
 function getCorrectPositions() : number[] {
     let correctPositions: number[] = [];
     currentLetter = letters.removeAt(cursorPos);
-    for (let q = 0; q <= woord.length - 1; q++) {
-        if (woord.charAt(q) == currentLetter) {
+    for (let q = 0; q <= word.length - 1; q++) {
+        if (word.charAt(q) == currentLetter) {
             correctPositions.push(q)
         }
     }
@@ -86,7 +86,7 @@ function goodGuess(correctPositions: number[]) {
     basic.showIcon(IconNames.Yes, 1500);
     correctPositions.forEach(targetPos => currentGuess = replaceLetterAtGuess(currentLetter, targetPos));
     showGuess();
-    if (currentGuess == woord) {
+    if (currentGuess == word) {
         basic.showIcon(IconNames.Happy, 3000);
         newWord();
     } else {
@@ -95,9 +95,9 @@ function goodGuess(correctPositions: number[]) {
 }
 
 function badGuess() {
-    currentStap += 1
-    stappen.get(currentStap).plotImage()
-    if (currentStap == stappen.length - 1) {
+    currentStep += 1
+    steps.get(currentStep).plotImage()
+    if (currentStep == steps.length - 1) {
         basic.showIcon(IconNames.Sad, 3000);
         newWord();
     }
@@ -128,12 +128,11 @@ function getAllLetters(): string[] {
 *           variables        *
 **************************/
 let cursorPos = 0
-
 let currentLetter = ""
 let letters: string[] = []
-let currentStap = 0
+let currentStep = 0
 let currentGuess = ""
-const stappen: Image[] = [
+const steps: Image[] = [
     images.createImage(`
     . . . . .
     . . . . .
@@ -177,11 +176,13 @@ const stappen: Image[] = [
     # # # # #
     `)
 ]
-const woorden = [
+
+// List of potential words. Replace with your own (or build something to use a different source for the wordlists)
+const words = [
     "appel",
     "vogel",
     "banaan",
     "huisje",
     "wereld"
 ]
-let woord = woorden.get(randint(0, woorden.length));
+let word = words.get(randint(0, words.length));
